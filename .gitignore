@@ -19,3 +19,9 @@ Thumbs.db
 # Spell files (compiled)
 spell/*.spl
 spell/*.sug
+
+# Ryoku desktop integration (local only)
+.ryoku-lazyvim
+lua/plugins/ryoku.lua
+lua/plugins/ryoku-dashboard.lua
+lua/plugins/99-ryoku-user.lua
