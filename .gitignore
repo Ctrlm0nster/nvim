@@ -1,0 +1,21 @@
+# Neovim logs and runtime artifacts
+nvim.log
+*.log
+.netrwhist
+
+# Swap, backup, and undo files
+*.swp
+*.swo
+*.swn
+*~
+*.bak
+undo/
+
+# OS / editor metadata
+.DS_Store
+Thumbs.db
+.luarc.json
+
+# Spell files (compiled)
+spell/*.spl
+spell/*.sug
