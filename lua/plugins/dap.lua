@@ -190,7 +190,7 @@ return {
 			map("n", "<leader>dr", dap.repl.toggle, "Toggle REPL")
 			map("n", "<leader>du", dapui.toggle, "Toggle DAP UI")
 			map("n", "<leader>dC", dap.clear_breakpoints, "Clear All Breakpoints")
-			map({ "n", "v" }, "<leader>de", function()
+			map({ "n", "x" }, "<leader>de", function()
 				dapui.eval(nil, { enter = true })
 			end, "Evaluate Expression (focus float)")
 			map("n", "<leader>dE", function()

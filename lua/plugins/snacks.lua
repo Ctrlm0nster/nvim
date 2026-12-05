@@ -132,7 +132,14 @@ return {
 			{ "<leader>ff", function() Snacks.picker.files() end, desc = "Find Files" },
 			{ "<leader>fh", function() Snacks.picker.help() end, desc = "Help Pages" },
 			{ "<leader>sg", function() Snacks.picker.grep() end, desc = "Grep" },
-			{ "<leader>sw", function() Snacks.picker.grep_word() end, desc = "Visual selection or word" },
+			{
+				"<leader>sw",
+				function()
+					Snacks.picker.grep_word()
+				end,
+				mode = { "n", "x" },
+				desc = "Visual selection or word",
+			},
 			{ "<leader>sd", function() Snacks.picker.diagnostics() end, desc = "Diagnostics" },
 			{ "<leader>s.", function() Snacks.picker.recent() end, desc = "Recent" },
 			{ "<leader>sk", function() Snacks.picker.keymaps() end, desc = "Keymaps" },

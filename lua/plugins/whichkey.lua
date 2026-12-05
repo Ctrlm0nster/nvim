@@ -10,7 +10,7 @@ return {
 				{ "<leader>c", group = "Code / Compile" },
 				{ "<leader>d", group = "Debug / Diagnostic" },
 				{ "<leader>f", group = "Find / Format" },
-				{ "<leader>r", group = "Refactor / RStudio" },
+				{ "<leader>r", group = "Refactor" },
 				{ "<leader>s", group = "Search / Split" },
 				{ "<leader>t", group = "Terminal / Toggle" },
 				{ "<leader>v", group = "VisiData" },

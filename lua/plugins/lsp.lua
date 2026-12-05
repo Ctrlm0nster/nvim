@@ -16,7 +16,7 @@ return {
 				end
 
 				map("gd", vim.lsp.buf.definition, "Goto Definition")
-				map("gr", function() Snacks.picker.lsp_references() end, "Goto References")
+				map("grr", function() Snacks.picker.lsp_references() end, "Goto References")
 				map("gI", vim.lsp.buf.implementation, "Goto Implementation")
 				map("<leader>D", vim.lsp.buf.type_definition, "Type Definition")
 				map("<leader>ds", function() Snacks.picker.lsp_symbols() end, "Document Symbols")

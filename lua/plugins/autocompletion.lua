@@ -141,5 +141,19 @@ return {
 		})
 
 		cmp.event:on("confirm_done", require("nvim-autopairs.completion.cmp").on_confirm_done())
+
+		-- Refresh the completion source when a server attaches during the current Insert session.
+		vim.api.nvim_create_autocmd("LspAttach", {
+			group = vim.api.nvim_create_augroup("CmpLspAttach", { clear = true }),
+			callback = function(event)
+				if event.buf == vim.api.nvim_get_current_buf() and vim.fn.exists("#cmp_nvim_lsp#InsertEnter") == 1 then
+					vim.api.nvim_exec_autocmds("InsertEnter", {
+						group = "cmp_nvim_lsp",
+						buffer = event.buf,
+						modeline = false,
+					})
+				end
+			end,
+		})
 	end,
 }

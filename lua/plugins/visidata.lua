@@ -3,14 +3,6 @@ local function open_visidata(filepath)
 		filepath = nil
 	end
 
-	if _G.RLayout and _G.RLayout.open_visidata then
-		_G.RLayout.open_visidata(filepath)
-		return
-	elseif _G.RStudioLayout and _G.RStudioLayout.open_visidata then
-		_G.RStudioLayout.open_visidata(filepath)
-		return
-	end
-
 	filepath = filepath or vim.api.nvim_buf_get_name(0)
 	if not filepath or filepath == "" then
 		vim.notify("No file to open in VisiData", vim.log.levels.WARN)
@@ -64,11 +56,13 @@ return {
 			vim.api.nvim_create_autocmd("BufReadCmd", {
 				pattern = { "*.xlsx", "*.xls", "*.sqlite", "*.sqlite3", "*.db", "*.parquet" },
 				callback = function(args)
+					local buf = args.buf
+					local filepath = vim.api.nvim_buf_get_name(buf)
 					vim.schedule(function()
-						pcall(function()
-							vim.cmd("bdelete!")
-						end)
-						open_visidata(args.file)
+						if vim.api.nvim_buf_is_valid(buf) and not vim.bo[buf].modified then
+							vim.api.nvim_buf_delete(buf, {})
+						end
+						open_visidata(filepath)
 					end)
 				end,
 			})

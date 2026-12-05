@@ -60,8 +60,8 @@ vim.keymap.set("n", "<leader>Y", [["+Y]], { desc = "Yank line to system clipboar
 -- Native comment toggling (Neovim 0.10+ native commenting via <C-/> and <C-_>)
 vim.keymap.set("n", "<C-/>", "gcc", { remap = true, desc = "Toggle line comment" })
 vim.keymap.set("n", "<C-_>", "gcc", { remap = true, desc = "Toggle line comment" })
-vim.keymap.set("v", "<C-/>", "gc", { remap = true, desc = "Toggle selection comment" })
-vim.keymap.set("v", "<C-_>", "gc", { remap = true, desc = "Toggle selection comment" })
+vim.keymap.set("x", "<C-/>", "gc", { remap = true, desc = "Toggle selection comment" })
+vim.keymap.set("x", "<C-_>", "gc", { remap = true, desc = "Toggle selection comment" })
 
 -- Diagnostic navigation & controls
 vim.keymap.set("n", "[d", function()

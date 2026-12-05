@@ -8,7 +8,7 @@ A modular, `lazy.nvim`-powered Neovim configuration focused on fast startup, cle
 - **LSP, Completion & Debugging** — Language server setup (`lsp.lua`), autocompletion (`autocompletion.lua`), autoformatting (`autoformatting.lua`), Treesitter syntax highlighting (`treesitter.lua`), and DAP debugging (`dap.lua`)
 - **UI & Navigation** — Statusline (`lualine.lua`), winbar breadcrumbs (`dropbar.lua`), keybinding hints (`whichkey.lua`), color previews (`colorizer.lua`), and `snacks.nvim` (explorer, picker, indent guides, notifier, terminal, scroll)
 - **Editing & Git** — Auto-pairs (`autopair.lua`), inline Git signs (`gitsign.lua`), and Markdown preview (`markdown-preview.lua`)
-- **Domain Tooling** — R / RStudio integration (`r-nvim.lua`, `rstudio.lua`), VisiData (`visidata.lua`), and assembly inspection (`splitasm.lua`)
+- **Domain Tooling** — VisiData (`visidata.lua`) and assembly inspection (`splitasm.lua`)
 
 ## Prerequisites
 
