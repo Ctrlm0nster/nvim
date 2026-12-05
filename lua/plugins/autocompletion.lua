@@ -19,13 +19,13 @@ return {
 		"hrsh7th/cmp-nvim-lsp",
 		"hrsh7th/cmp-path",
 		"hrsh7th/cmp-buffer",
+		"windwp/nvim-autopairs",
 	},
 	config = function()
 		local cmp = require("cmp")
 		local luasnip = require("luasnip")
-		luasnip.config.setup({
-			history = true,
-			updateevents = "TextChanged,TextChangedI",
+		luasnip.setup({
+			update_events = "TextChanged,TextChangedI",
 			region_check_events = "CursorHold,InsertLeave",
 			delete_check_events = "TextChanged,InsertLeave",
 		})
@@ -58,72 +58,88 @@ return {
 			TypeParameter = "󰊄",
 		}
 
+		local selection = { behavior = cmp.SelectBehavior.Select }
+		local format_item = require("lspkind").cmp_format({
+			maxwidth = 50,
+			ellipsis_char = "...",
+			menu = {
+				nvim_lsp = "[LSP] ",
+				luasnip = "[Snippet]",
+				buffer = "[Buffer]",
+				path = "[Path]",
+			},
+			show_labelDetails = true,
+			before = function(_, item)
+				item.icon = kind_icons[item.kind] or item.icon
+				return item
+			end,
+		})
+
 		cmp.setup({
 			snippet = {
 				expand = function(args)
 					luasnip.lsp_expand(args.body)
 				end,
 			},
-			completion = { completeopt = "menu,menuone,noinsert" },
+			preselect = cmp.PreselectMode.None,
+			completion = { completeopt = "menu,menuone,noinsert,noselect" },
 			mapping = cmp.mapping.preset.insert({
 				["<C-b>"] = cmp.mapping.scroll_docs(-4),
 				["<C-f>"] = cmp.mapping.scroll_docs(4),
-				["<CR>"] = cmp.mapping.confirm({ select = true }),
+				["<CR>"] = cmp.mapping.confirm({ select = false }),
 				["<Tab>"] = cmp.mapping(function(fallback)
-					if cmp.visible() then
-						cmp.select_next_item()
-					elseif luasnip.expand_or_locally_jumpable() then
-						luasnip.expand_or_jump()
+					if luasnip.locally_jumpable(1) then
+						cmp.abort()
+						luasnip.jump(1)
+					elseif cmp.visible() then
+						cmp.select_next_item(selection)
+					elseif luasnip.expandable() then
+						luasnip.expand()
 					else
 						fallback()
 					end
 				end, { "i", "s" }),
 				["<S-Tab>"] = cmp.mapping(function(fallback)
-					if cmp.visible() then
-						cmp.select_prev_item()
-					elseif luasnip.locally_jumpable(-1) then
+					if luasnip.locally_jumpable(-1) then
+						cmp.abort()
 						luasnip.jump(-1)
+					elseif not cmp.select_prev_item(selection) then
+						fallback()
+					end
+				end, { "i", "s" }),
+				["<C-n>"] = cmp.mapping(function()
+					if not cmp.select_next_item(selection) then
+						cmp.complete()
+					end
+				end),
+				["<C-p>"] = cmp.mapping(function()
+					if not cmp.select_prev_item(selection) then
+						cmp.complete()
+					end
+				end),
+				["<C-Space>"] = cmp.mapping.complete(),
+				["<C-l>"] = cmp.mapping(function(fallback)
+					if luasnip.expand_or_locally_jumpable() then
+						cmp.abort()
+						luasnip.expand_or_jump()
 					else
 						fallback()
 					end
 				end, { "i", "s" }),
-				["<C-Space>"] = cmp.mapping.complete({}),
-				["<C-l>"] = cmp.mapping(function()
-					if luasnip.expand_or_locally_jumpable() then
-						luasnip.expand_or_jump()
-					end
-				end, { "i", "s" }),
-				["<C-h>"] = cmp.mapping(function()
-					if luasnip.locally_jumpable(-1) then
-						luasnip.jump(-1)
-					end
-				end, { "i", "s" }),
 			}),
-			sources = {
+			sources = cmp.config.sources({
 				{ name = "nvim_lsp" },
-				{ name = "luasnip" },
-				{ name = "buffer" },
 				{ name = "path" },
-			},
+				{ name = "luasnip" },
+			}, {
+				{ name = "buffer", keyword_length = 3 },
+			}),
 			formatting = {
-				format = function(entry, vim_item)
-					local lspkind_item = require("lspkind").cmp_format({
-						mode = "symbol",
-						maxwidth = 50,
-						ellipsis_char = "...",
-					})(entry, vim_item)
-
-					lspkind_item.kind = string.format("%s", kind_icons[vim_item.kind] or vim_item.kind)
-					lspkind_item.menu = ({
-						nvim_lsp = "[LSP]",
-						luasnip = "[Snippet]",
-						buffer = "[Buffer]",
-						path = "[Path]",
-					})[entry.source.name]
-
-					return lspkind_item
-				end,
+				fields = { "icon", "abbr", "menu" },
+				format = format_item,
 			},
 		})
+
+		cmp.event:on("confirm_done", require("nvim-autopairs.completion.cmp").on_confirm_done())
 	end,
 }

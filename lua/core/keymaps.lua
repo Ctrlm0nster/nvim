@@ -43,18 +43,18 @@ vim.keymap.set("n", "<leader>bn", "<cmd>enew<CR>", { desc = "New buffer" })
 vim.keymap.set("n", "x", '"_x', opts)
 
 -- Keep last yanked item when pasting over visual selection (native Neovim v_P)
-vim.keymap.set("v", "p", "P", opts)
+vim.keymap.set("x", "p", "P", opts)
 
 -- Visual mode indentation without losing selection
-vim.keymap.set("v", "<", "<gv", opts)
-vim.keymap.set("v", ">", ">gv", opts)
+vim.keymap.set("x", "<", "<gv", opts)
+vim.keymap.set("x", ">", ">gv", opts)
 
 -- Fast escape from insert mode
 vim.keymap.set("i", "jk", "<ESC>", opts)
 vim.keymap.set("i", "kj", "<ESC>", opts)
 
 -- Yank to system clipboard
-vim.keymap.set({ "n", "v" }, "<leader>y", [["+y]], { desc = "Yank to system clipboard" })
+vim.keymap.set({ "n", "x" }, "<leader>y", [["+y]], { desc = "Yank to system clipboard" })
 vim.keymap.set("n", "<leader>Y", [["+Y]], { desc = "Yank line to system clipboard" })
 
 -- Native comment toggling (Neovim 0.10+ native commenting via <C-/> and <C-_>)

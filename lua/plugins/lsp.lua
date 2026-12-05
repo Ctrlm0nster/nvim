@@ -70,7 +70,7 @@ return {
 					"--clang-tidy",
 					"--header-insertion=never",
 					"--completion-style=detailed",
-					"--function-arg-placeholders",
+					"--function-arg-placeholders=true",
 					"--fallback-style={BasedOnStyle: LLVM, ColumnLimit: 120}",
 				},
 				init_options = {
