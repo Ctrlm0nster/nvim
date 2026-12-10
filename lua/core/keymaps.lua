@@ -34,9 +34,7 @@ vim.keymap.set("n", "<Down>", "<cmd>resize +2<CR>", opts)
 vim.keymap.set("n", "<Left>", "<cmd>vertical resize -2<CR>", opts)
 vim.keymap.set("n", "<Right>", "<cmd>vertical resize +2<CR>", opts)
 
--- Buffer navigation (using [b / ]b to preserve <C-i> jump lists)
-vim.keymap.set("n", "[b", "<cmd>bprevious<CR>", { desc = "Previous buffer" })
-vim.keymap.set("n", "]b", "<cmd>bnext<CR>", { desc = "Next buffer" })
+-- Buffer navigation (native [b / ]b in Neovim 0.11+ preserve <C-i> jump lists)
 vim.keymap.set("n", "<leader>bn", "<cmd>enew<CR>", { desc = "New buffer" })
 
 -- Delete single character without copying into register
@@ -52,6 +50,10 @@ vim.keymap.set("x", ">", ">gv", opts)
 -- Fast escape from insert mode
 vim.keymap.set("i", "jk", "<ESC>", opts)
 vim.keymap.set("i", "kj", "<ESC>", opts)
+
+-- Delete previous word with Ctrl+Backspace in insert mode (<C-H> fallback for terminals)
+vim.keymap.set("i", "<C-BS>", "<C-w>", { silent = true, desc = "Delete previous word" })
+vim.keymap.set("i", "<C-H>", "<C-w>", { silent = true, desc = "Delete previous word" })
 
 -- Yank to system clipboard
 vim.keymap.set({ "n", "x" }, "<leader>y", [["+y]], { desc = "Yank to system clipboard" })

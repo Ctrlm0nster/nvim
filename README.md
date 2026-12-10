@@ -6,13 +6,13 @@ A modular, `lazy.nvim`-powered Neovim configuration focused on fast startup, cle
 
 - **Plugin Management** — Bootstrapped with [`lazy.nvim`](https://github.com/folke/lazy.nvim) and pinned dependencies in `lazy-lock.json`
 - **LSP, Completion & Debugging** — Language server setup (`lsp.lua`), autocompletion (`autocompletion.lua`), autoformatting (`autoformatting.lua`), Treesitter syntax highlighting (`treesitter.lua`), and DAP debugging (`dap.lua`)
-- **UI & Navigation** — Statusline (`lualine.lua`), winbar breadcrumbs (`dropbar.lua`), keybinding hints (`whichkey.lua`), color previews (`colorizer.lua`), and `snacks.nvim` (explorer, picker, indent guides, notifier, terminal, scroll)
+- **UI & Navigation** — Statusline (`lualine.lua`), winbar breadcrumbs (`dropbar.lua`), keybinding hints (`whichkey.lua`), color previews (`colorizer.lua`), and `snacks.nvim` (explorer, picker, image, scope, indent guides, notifier, terminal, scroll)
 - **Editing & Git** — Auto-pairs (`autopair.lua`), inline Git signs (`gitsign.lua`), and Markdown preview (`markdown-preview.lua`)
 - **Domain Tooling** — VisiData (`visidata.lua`) and assembly inspection (`splitasm.lua`)
 
 ## Prerequisites
 
-- **Neovim** (0.10+ recommended)
+- **Neovim** (0.13+ recommended; relies on native `vim.lsp.config`, `vim.hl.on_yank`, and `[b`/`]b` buffer navigation)
 - **Git**
 - **A [Nerd Font](https://www.nerdfonts.com/)** (configured via `vim.g.have_nerd_font = true`)
 - **ripgrep** & **fd** (for `snacks.nvim` file/text picking)
@@ -24,9 +24,7 @@ A modular, `lazy.nvim`-powered Neovim configuration focused on fast startup, cle
 ~/.config/nvim/
 ├── init.lua                # Entry point (loads core options, keymaps, autocmds, lazy)
 ├── lazy-lock.json          # Locked plugin versions
-├── lazyvim.json            # LazyVim metadata
 └── lua/
-    ├── config/             # Additional options, keymaps, autocmds, and lazy config
     ├── core/               # Core editor options, keymaps, autocmds, and lazy.nvim bootstrap
     └── plugins/            # Modular plugin specifications
 ```

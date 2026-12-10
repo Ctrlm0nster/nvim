@@ -33,6 +33,7 @@ return {
 			input = { enabled = true },
 			notifier = { enabled = true },
 			quickfile = { enabled = true },
+			scope = { enabled = true },
 			scroll = { enabled = true },
 			statuscolumn = { enabled = true },
 			words = { enabled = true },
@@ -145,11 +146,9 @@ return {
 			{ "<leader>sk", function() Snacks.picker.keymaps() end, desc = "Keymaps" },
 			{ "<leader>sr", function() Snacks.picker.resume() end, desc = "Resume" },
 			{ "<leader>ss", function() Snacks.picker.lsp_symbols() end, desc = "LSP Symbols" },
-			{ "<leader>ds", function() Snacks.picker.lsp_symbols() end, desc = "Document Symbols" },
 			{ "<leader>st", function() Snacks.picker.todo_comments() end, desc = "Todo / Tags (including VERBOSE)" },
 
 			-- Diagnostics & Quickfix (replaces trouble.nvim)
-			{ "<leader>xx", function() Snacks.picker.diagnostics() end, desc = "Workspace Diagnostics" },
 			{ "<leader>xX", function() Snacks.picker.diagnostics_buffer() end, desc = "Buffer Diagnostics" },
 			{ "<leader>xL", function() Snacks.picker.loclist() end, desc = "Location List" },
 			{ "<leader>xQ", function() Snacks.picker.qflist() end, desc = "Quickfix List" },

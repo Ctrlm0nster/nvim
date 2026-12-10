@@ -83,7 +83,6 @@ opt.updatetime = 250
 opt.timeoutlen = 300
 opt.shortmess:append("c")
 opt.iskeyword:append("-")
-opt.formatoptions:remove({ "c", "r", "o" })
 opt.fileencoding = "utf-8"
 opt.backspace = "indent,eol,start"
 

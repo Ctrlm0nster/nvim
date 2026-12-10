@@ -19,7 +19,6 @@ return {
 				map("grr", function() Snacks.picker.lsp_references() end, "Goto References")
 				map("gI", vim.lsp.buf.implementation, "Goto Implementation")
 				map("<leader>D", vim.lsp.buf.type_definition, "Type Definition")
-				map("<leader>ds", function() Snacks.picker.lsp_symbols() end, "Document Symbols")
 				map("<leader>sW", function() Snacks.picker.lsp_workspace_symbols() end, "Workspace Symbols")
 				map("<leader>rn", vim.lsp.buf.rename, "Rename")
 				map("<leader>ca", vim.lsp.buf.code_action, "Code Action", { "n", "x" })
