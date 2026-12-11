@@ -12,7 +12,7 @@ A modular, `lazy.nvim`-powered Neovim configuration focused on fast startup, cle
 
 ## Prerequisites
 
-- **Neovim** (0.13+ recommended; relies on native `vim.lsp.config`, `vim.hl.on_yank`, and `[b`/`]b` buffer navigation)
+- **Neovim** (0.13+ recommended; relies on native `vim.lsp.config`, `vim.hl.hl_op`, and `[b`/`]b` buffer navigation)
 - **Git**
 - **A [Nerd Font](https://www.nerdfonts.com/)** (configured via `vim.g.have_nerd_font = true`)
 - **ripgrep** & **fd** (for `snacks.nvim` file/text picking)
